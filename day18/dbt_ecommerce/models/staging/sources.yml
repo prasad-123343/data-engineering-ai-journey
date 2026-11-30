@@ -1,0 +1,23 @@
+
+version: 2
+
+sources:
+  - name: ecommerce
+    description: "Existing PostgreSQL staging tables"
+    schema: staging
+    tables:
+      - name: customers
+        description: "Customer source records"
+
+      - name: orders
+        description: "Customer order source records"
+
+  - name: warehouse
+    description: "Existing Day17 warehouse tables"
+    schema: public
+    tables:
+      - name: dim_products
+        description: "Product dimension table"
+
+      - name: fact_sales
+        description: "Sales fact table"

@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: mart_customer_revenue
+    description: "Business-facing customer revenue and order performance report"
+
+  - name: mart_product_performance
+    description: "Business-facing product performance report with sales, revenue, and revenue ranking"
+    columns:
+      - name: product_key
+        description: "Warehouse product identifier"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: revenue_rank
+        description: "Product ranking based on total revenue"
+        data_tests:
+          - not_null

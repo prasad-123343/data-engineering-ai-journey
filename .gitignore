@@ -32,3 +32,9 @@ day17/project/data/rejected_sales.csv
 
 # Logs
 day17/project/logs/*.log
+
+
+# dbt generated files
+**/target/
+**/dbt_packages/
+**/logs/
