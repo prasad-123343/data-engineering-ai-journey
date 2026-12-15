@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: fct_orders_incremental
+    description: "Incremental order fact model"
+
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        data_tests:
+          - not_null
+
+      - name: order_amount
+        data_tests:
+          - not_null
+
+      - name: order_status
+        data_tests:
+          - not_null
