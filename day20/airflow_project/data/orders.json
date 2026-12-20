@@ -1,0 +1,26 @@
+[
+    {
+        "order_id": 201,
+        "customer_id": 601,
+        "amount": 450
+    },
+    {
+        "order_id": 202,
+        "customer_id": 602,
+        "amount": 750
+    },
+    {
+        "order_id": 203,
+        "amount": 300
+    },
+    {
+        "order_id": 204,
+        "customer_id": 604,
+        "amount": -100
+    },
+    {
+        "order_id": 205,
+        "customer_id": 605,
+        "amount": 900
+    }
+]
