@@ -16,10 +16,13 @@ def get_connection():
 
     try:
         connection = psycopg2.connect(
-            host="localhost",
-            port=5432,
-            database="ecommerce_airflow_db",
-            user="postgres",
+            host=os.environ.get("PGHOST", "localhost"),
+            port=os.environ.get("PGPORT", "5432"),
+            database=os.environ.get(
+                "PGDATABASE",
+                "ecommerce_airflow_db"
+            ),
+            user=os.environ.get("PGUSER", "postgres"),
             password=os.environ["PGPASSWORD"]
         )
 

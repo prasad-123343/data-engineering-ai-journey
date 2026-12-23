@@ -13,3 +13,6 @@ venv/
 # Logs
 logs/
 *.log
+
+# Local Airflow configuration
+config/
