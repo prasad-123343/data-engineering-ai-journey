@@ -1,0 +1,7 @@
+product_id,product_name,category,unit_price
+PROD101,Wireless Mouse,Electronics,499.00
+PROD102,Mechanical Keyboard,Electronics,899.00
+PROD103,Notebook,Stationery,250.00
+PROD104,USB-C Hub,Electronics,1299.00
+PROD105,Office Chair,Furniture,1999.00
+PROD106,Desk Lamp,Home,799.00

@@ -1,0 +1,7 @@
+customer_id,customer_name,email,city,signup_date
+CUST001,Aarav Sharma,aarav@example.com,Hyderabad,2026-01-10
+CUST002,Diya Reddy,diya@example.com,Bengaluru,2026-02-15
+CUST003,Arjun Kumar,arjun@example.com,Chennai,2026-03-20
+CUST004,Ananya Rao,ananya@example.com,Mumbai,2026-04-05
+CUST005,Rohan Verma,rohan@example.com,Delhi,2026-05-12
+CUST006,Meera Nair,meera@example.com,Kochi,2026-06-18

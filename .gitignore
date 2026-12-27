@@ -37,4 +37,13 @@ day17/project/logs/*.log
 # dbt generated files
 **/target/
 **/dbt_packages/
-**/logs/
+**/logs/day21/dbt_profiles/
+
+# Day21 local environment and generated files
+day21/.venv/
+day21/.env
+day21/dbt_profiles/
+day21/logs/
+day21/ecommerce_dbt/target/
+day21/ecommerce_dbt/logs/
+day21/dags/__pycache__/

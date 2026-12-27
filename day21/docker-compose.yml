@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: day21_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: day21_analytics_db
+      POSTGRES_USER: day21_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - day21_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U day21_user -d day21_analytics_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  dbt:
+    build:
+      context: .
+      dockerfile: Dockerfile.dbt
+    image: day21-dbt:final
+    container_name: day21_dbt
+    restart: unless-stopped
+    environment:
+      DBT_ENV_SECRET_PASSWORD: ${DBT_ENV_SECRET_PASSWORD}
+    volumes:
+      - ./ecommerce_dbt:/dbt/ecommerce_dbt
+      - ./dbt_profiles:/home/dbtuser/.dbt:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - default
+      - airflow_shared
+
+volumes:
+  day21_postgres_data:
+
+networks:
+  airflow_shared:
+    external: true
+    name: ecommerce_airflow_project_default

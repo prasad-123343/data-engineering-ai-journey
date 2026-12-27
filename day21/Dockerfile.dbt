@@ -1,0 +1,40 @@
+FROM python:3.12-slim
+
+WORKDIR /dbt
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    openssh-server \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir dbt-core==1.12.8 dbt-postgres==1.11.0
+
+RUN mkdir -p /var/run/sshd \
+    && useradd -m -s /bin/bash dbtuser \
+    && passwd -d dbtuser
+
+RUN mkdir -p /home/dbtuser/.ssh
+
+COPY ssh/authorized_keys /home/dbtuser/.ssh/authorized_keys
+COPY ssh/dbt-ssh-wrapper.sh /usr/local/bin/dbt-ssh-wrapper
+COPY ssh/entrypoint.sh /usr/local/bin/dbt-entrypoint
+
+RUN chown -R dbtuser:dbtuser /home/dbtuser/.ssh \
+    && chmod 700 /home/dbtuser/.ssh \
+    && chmod 600 /home/dbtuser/.ssh/authorized_keys \
+    && chmod 755 /usr/local/bin/dbt-ssh-wrapper \
+    && chmod 755 /usr/local/bin/dbt-entrypoint
+
+RUN printf '%s\n' \
+    'Port 22' \
+    'PubkeyAuthentication yes' \
+    'PasswordAuthentication no' \
+    'KbdInteractiveAuthentication no' \
+    'PermitRootLogin no' \
+    'PermitTTY no' \
+    'AllowUsers dbtuser' \
+    'AuthorizedKeysFile .ssh/authorized_keys' \
+    'ForceCommand /usr/local/bin/dbt-ssh-wrapper' \
+    > /etc/ssh/sshd_config
+
+CMD ["/usr/local/bin/dbt-entrypoint"]

@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: int_orders_enriched
+    description: "Orders enriched with customer and product details"
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null

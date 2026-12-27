@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: ecommerce
+    description: "Raw e-commerce data loaded into PostgreSQL"
+    schema: public
+    tables:
+      - name: raw_orders
+        description: "Raw customer order records"
+
+      - name: raw_customers
+        description: "Raw customer master records"
+
+      - name: raw_products
+        description: "Raw product master records"
